@@ -3,8 +3,7 @@
     /* Move Window Control Buttons to Left Side (macOS Style) */
     @media (-moz-bool-pref: "extension.rezen.left-control-button") {
 
-        /* turned off in settings panel */
-        :root:not(:has(#zen-settings-root)) {
+        :root {
             .titlebar-buttonbox {
                 margin-right: 1px !important;
                 margin-top: 1px !important;
@@ -126,6 +125,21 @@
             .titlebar-close {
                 margin-right: 7px !important;
             }
+        }
+
+        /* Zen Settings close button */
+        :root:has(#zen-settings-root) .titlebar-buttonbox {
+            margin-top: 8px !important;
+        }
+
+        :root:has(#zen-settings-root) .titlebar-close:not(:hover) {
+            background-color: rgba(128, 128, 128, 0.45) !important;
+        }
+
+        /* Little Zen Traffic Lights Margin Fix */
+        :root[zen-little-window]:not(:has(#zen-settings-root)) .titlebar-buttonbox,
+        :root[zen-little-window-urlbar-only]:not(:has(#zen-settings-root)) .titlebar-buttonbox {
+            margin-top: 0 !important;
         }
     }
 }

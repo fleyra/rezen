@@ -26,15 +26,13 @@
                 content: none !important;
                 scale: 0.9 !important;
                 margin-left: -2px !important;
-                background-color: var(--zen-toolbar-element-bg) !important;
-                /* border: 0.1px solid var(--zen-toolbar-element-bg) !important; */
+                background-color: #fe6254 !important;
             }
 
             .titlebar-min {
                 content: none !important;
                 scale: 0.9 !important;
-                background-color: var(--zen-toolbar-element-bg) !important;
-                /* border: 1.1px solid var(--zen-toolbar-element-bg) !important; */
+                background-color: #fdc92d !important;
             }
 
             .titlebar-max,
@@ -42,8 +40,7 @@
                 content: none !important;
                 scale: 0.9 !important;
                 margin-left: 0.8px !important;
-                background-color: var(--zen-toolbar-element-bg) !important;
-                /* border: 1.1px solid var(--zen-toolbar-element-bg) !important; */
+                background-color: #28d33f !important;
             }
 
             /* For SVG icons */
@@ -66,17 +63,11 @@
                 opacity: 1 !important;
             }
 
-            .titlebar-close:not(:hover):-moz-window-inactive {
-                background-color: #fe6254 !important;
-            }
-
-            .titlebar-min:not(:hover):-moz-window-inactive {
-                background-color: #fdc92d !important;
-            }
-
-            .titlebar-max:not(:hover):-moz-window-inactive,
-            .titlebar-restore:not(:hover):-moz-window-inactive {
-                background-color: #28d33f !important;
+            .titlebar-close:-moz-window-inactive,
+            .titlebar-min:-moz-window-inactive,
+            .titlebar-max:-moz-window-inactive,
+            .titlebar-restore:-moz-window-inactive {
+                background-color: rgba(128, 128, 128, 0.45) !important;
             }
 
             .titlebar-button>image {
@@ -130,10 +121,6 @@
         /* Zen Settings close button */
         :root:has(#zen-settings-root) .titlebar-buttonbox {
             margin-top: 8px !important;
-        }
-
-        :root:has(#zen-settings-root) .titlebar-close:not(:hover) {
-            background-color: rgba(128, 128, 128, 0.45) !important;
         }
 
         /* Little Zen Traffic Lights Margin Fix */

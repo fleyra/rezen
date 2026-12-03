@@ -1,18 +1,68 @@
 /* --- Auto-hide sidebar top buttons --- */
-@media (-moz-bool-pref: "extension.rezen.auto-hide-top-buttons") {
+@media -moz-pref("extension.rezen.auto-hide-top-buttons") {
     #zen-sidebar-top-buttons {
-        /* Optimize transition: specify properties instead of 'all' for better performance */
-        transition: margin-top 0.2s ease-in-out, margin-bottom 0.2s ease-in-out, opacity 0.2s ease-in-out !important;
-        will-change: margin-top, opacity;
-        /* Hint browser for GPU acceleration */
-        margin-top: 0 !important;
+        --rezen-top-buttons-height: 40px;
+        /* harus >= tinggi asli baris tombol */
+        --rezen-hover-strip: 8px;
+        /* area hover saat tersembunyi */
+        --rezen-hide-delay: 0.3s;
+        --rezen-corner-width: 80px;
+        /* lebar area pemicu di pojok kiri atas */
+        --rezen-corner-height: 16px;
+        /* tinggi area pemicu di pojok kiri atas */
+
+        max-height: var(--rezen-top-buttons-height) !important;
+        transition-property: max-height, min-height, padding, margin, opacity !important;
+        transition-duration: 0.2s !important;
+        transition-timing-function: ease-in-out !important;
+        transition-delay: 0s !important;
     }
 
-    #navigator-toolbox {
-        #zen-sidebar-top-buttons:not(:hover):not(:has([open="true"])):has(toolbarbutton:not([hidden="true"])):not([customizing]) {
-            margin-top: -23px !important;
-            margin-bottom: 0 !important;
-            opacity: 0 !important;
+    /* Area pemicu yang menempel di pojok jendela.
+       position: fixed membuatnya tidak terpotong oleh overflow: clip. */
+    :root:not([customizing]) #zen-sidebar-top-buttons::before {
+        content: "";
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: var(--rezen-corner-width);
+        height: var(--rezen-corner-height);
+        z-index: 0;
+        pointer-events: auto;
+        -moz-window-dragging: no-drag;
+    }
+
+    /* Tombol tetap di atas area pemicu agar bisa diklik */
+    #zen-sidebar-top-buttons>* {
+        position: relative;
+        z-index: 1;
+    }
+
+    :root:not([customizing]) #navigator-toolbox #zen-sidebar-top-buttons:not( :hover,
+        [customizing],
+        :has([open]),
+        :has(:focus-visible)):has(toolbarbutton:not([hidden])) {
+        min-height: var(--rezen-hover-strip) !important;
+        max-height: var(--rezen-hover-strip) !important;
+        padding-block: 0 !important;
+        margin-block: 0 !important;
+        overflow: clip !important;
+        opacity: 0 !important;
+        transition-delay: var(--rezen-hide-delay) !important;
+        /* Area drag jendela bisa menelan event hover */
+        -moz-window-dragging: no-drag !important;
+    }
+
+    /* Cegah traffic light ikut gepeng */
+    #zen-sidebar-top-buttons :is(.titlebar-buttonbox, .titlebar-button) {
+        flex-shrink: 0 !important;
+        align-self: center !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #zen-sidebar-top-buttons {
+            transition-duration: 0s !important;
         }
     }
 }
